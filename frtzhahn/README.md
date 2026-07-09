@@ -1,5 +1,11 @@
 # my nvim config
 
+<div align="center">
+   
+![Image](https://github.com/user-attachments/assets/67e45217-ddbb-4733-81c3-eee36a6b726a)
+
+</div>
+
 [aikhe](https://github.com/aikhe) helped me build this setup from scratch so you'd better checkout his own amazing set up as well https://github.com/aikhe/nvim-config
 
 ##  features
@@ -12,7 +18,7 @@
 - **discord rpc:** [Cord.nvim](https://github.com/vyfor/cord.nvim)
 - **nvim wrapped (goated plugin made by [aikhe](https://github.com/aikhe)):** [nvim wrapped](https://github.com/aikhe/wrapped.nvim)
 - **preferred terminal:** [cake terminal](https://github.com/aikhe/cake.nvim)
-- **themes:** multiple options including Material, Catppuccin, read `themes.lua` for more options.
+- **themes:** multiple options including Material, Catppuccin, read `themes.lua` for more options
 
 ---
 
@@ -21,7 +27,8 @@
 install several core dependencies and runtimes.
 
 ### prerequisites
-- **neovim (0.10+):** must install for core functionality.
+- **neovim (0.12+):** required for modern Treesitter support (`main` branch).
+- **tree-sitter CLI:** required to compile Treesitter language parsers.
 - **nerd font:** for icons (my recommendation: [jetBrainsMono nerd font](https://github.com/ryanoasis/nerd-fonts).
 - **git & curl:** plugin and tool installation.
 - **ripgrep & FD :** fast searching.
@@ -58,19 +65,23 @@ sudo pacman -S --needed neovim git curl wget unzip base-devel cmake ripgrep fd x
    ```
 - **core tools**
    ```powershell
-   scoop install neovim git curl 7zip jq wget make gcc cmake ripgrep fd win32yank nodejs-lts python openjdk17-lts go lua
+   scoop install neovim git curl 7zip jq wget make gcc cmake ripgrep fd win32yank nodejs-lts python openjdk17-lts go lua tree-sitter
    npm install -g ts-node
    ```
+> [!NOTE]
+> - Ensure your Neovim is updated to **v0.12.0 or later** (if you already have it installed, run `scoop update neovim`).
+> - Treesitter requires a C compiler to compile language parsers. This setup automatically configures Treesitter to fall back to `gcc` or `clang` on Windows if MSVC (`cl.exe`) is absent, so no heavy Visual Studio / MSVC installation is required.
+
 - **font setup:** open your terminal settings and set the font to any **nerd font**.
 
 ---
 
-### setting up this config (Linux)**
-- **clone the repo (you can follow this command or just clone the main branch)**
+### setting up this config (Linux)
+- **clone this repo directly on `.config/nvim` dir**
    ```bash
-   git clone -b frtzhahn-crine-nvim https://github.com/aikhe/crine-nvim.git ~/.config/nvim
+   git clone https://github.com/frtzhahn/nvim-setup.git ~/.config/nvim
    ```
-- **launch nvim**
+- **launch nvim on your terminal**
    ```bash
    nvim
    ```
@@ -78,12 +89,12 @@ sudo pacman -S --needed neovim git curl wget unzip base-devel cmake ripgrep fd x
 
 ---
 
-### setting up this config (winslop 10/11)**
+### setting up this config (winslop 10/11)
 
-- clone the repo (you can follow this command or just clone the main branch)
+- create a dir to store the config files and clone the repo inside of it
     ```powershell
     mkdir $env:LOCALAPPDATA\nvim -Force
-    git clone -b frtzhahn-crine-nvim https://github.com/aikhe/crine-nvim.git $env:LOCALAPPDATA\nvim
+    git clone https://github.com/frtzhahn/nvim-setup.git $env:LOCALAPPDATA\nvim
     ```  
 
 
@@ -100,5 +111,3 @@ sudo pacman -S --needed neovim git curl wget unzip base-devel cmake ripgrep fd x
 
 >[!IMPORTANT]
 >review/read the keybinds on this set up for smoother experience
-
-
